@@ -1,6 +1,7 @@
 package dev.archivolt.core.ir
 
 import dev.archivolt.core.ExperimentalArchivoltApi
+import kotlinx.serialization.SerializationException
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 
@@ -26,6 +27,15 @@ object FactJson {
     /** Encodes [facts] as a JSON array. */
     fun encode(facts: List<Fact>): String = json.encodeToString(listSerializer, facts)
 
-    /** Decodes a JSON array of facts. Throws [kotlinx.serialization.SerializationException] on invalid input. */
-    fun decode(text: String): List<Fact> = json.decodeFromString(listSerializer, text)
+    /**
+     * Decodes a JSON array of facts. Throws [SerializationException] on invalid input, including values that
+     * break an invariant of the IR (e.g. a blank `repositoryId`).
+     */
+    fun decode(text: String): List<Fact> =
+        try {
+            json.decodeFromString(listSerializer, text)
+        } catch (exception: IllegalArgumentException) {
+            if (exception is SerializationException) throw exception
+            throw SerializationException(exception.message, exception)
+        }
 }
