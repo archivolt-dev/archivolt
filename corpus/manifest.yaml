@@ -1,0 +1,49 @@
+# Corpus manifest: reference projects pinned to exact commits, so every run analyses identical code.
+#
+# Fields:
+#   id            corpus id used in the research methodology (C1, C2, ...)
+#   name          short slug, also the checkout directory name under corpus/repos/
+#   url           clone URL
+#   branch        upstream branch the commit was taken from (informational)
+#   commit        full commit SHA; the checkout is always this commit, never a branch head
+#   committed_on  commit date (YYYY-MM-DD), for reference
+#   language      main source language: java | kotlin
+#   license       SPDX id of the project license
+#   ground_truth  path to the ground-truth file relative to the repository root, null until written
+#   notes         where the inventory of the project lives
+#
+# Pinned on 2026-12-06. Changing a commit invalidates ground truth and results recorded for the old one.
+
+projects:
+  - id: C1
+    name: spring-petclinic
+    url: https://github.com/spring-projects/spring-petclinic.git
+    branch: main
+    commit: 1a87d2987d2cb7bd4247859db286b068cad1c40c
+    committed_on: 2026-12-03
+    language: java
+    license: Apache-2.0
+    ground_truth: null
+    notes: corpus/NOTES-petclinic.md#c1-spring-petclinic
+
+  - id: C2
+    name: spring-petclinic-rest
+    url: https://github.com/spring-petclinic/spring-petclinic-rest.git
+    branch: master
+    commit: 476026ae8bc519b197bc70d55f936b3c6449972d
+    committed_on: 2026-12-02
+    language: java
+    license: Apache-2.0
+    ground_truth: null
+    notes: corpus/NOTES-petclinic.md#c2-spring-petclinic-rest
+
+  - id: C3
+    name: spring-petclinic-kotlin
+    url: https://github.com/spring-petclinic/spring-petclinic-kotlin.git
+    branch: main
+    commit: 3ff038ca97e7f54890dba21c33267a6d5988b3b7
+    committed_on: 2026-11-30
+    language: kotlin
+    license: Apache-2.0
+    ground_truth: null
+    notes: corpus/NOTES-petclinic.md#c3-spring-petclinic-kotlin
