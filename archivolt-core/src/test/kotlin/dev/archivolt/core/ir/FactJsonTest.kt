@@ -10,45 +10,45 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class FactJsonTest {
-    private val prov = Provenance(file = "src/main/java/org/example/A.java", line = 12, adapter = "test@1")
+    private val provenance = Provenance(file = "src/main/java/org/example/A.java", line = 12, adapter = "test@1")
 
     /** One fully populated sample per fact type, including nested types and nulls. */
     private val samples: List<Fact> = listOf(
-        ComponentDecl("org.example.OwnerController", ComponentKind.CONTROLLER, listOf("Controller", "RequestMapping"), prov),
+        ComponentDeclaration("org.example.OwnerController", ComponentKind.CONTROLLER, listOf("Controller", "RequestMapping"), provenance),
         InjectionPoint(
-            ownerFqn = "org.example.OwnerController",
-            typeRef = TypeRef("OwnerRepository", "org.example.OwnerRepository"),
+            ownerQualifiedName = "org.example.OwnerController",
+            typeReference = TypeReference("OwnerRepository", "org.example.OwnerRepository"),
             via = InjectionVia.CONSTRUCTOR,
             qualifier = "primary",
             fieldName = null,
-            provenance = prov.copy(source = Source.AI_FALLBACK, confidence = 0.7),
+            provenance = provenance.copy(source = Source.AI_FALLBACK, confidence = 0.7),
         ),
-        EndpointDecl("org.example.OwnerController", "showOwner", "GET", "/owners/{ownerId}", prov),
-        MemberUsage("showOwner", "org.example.OwnerController", "owners", "findById", prov),
-        RepositoryDecl(
-            fqn = "org.example.OwnerRepository",
-            entityType = TypeRef("Owner"),
-            idType = TypeRef("Integer", "java.lang.Integer"),
+        EndpointDeclaration("org.example.OwnerController", "showOwner", "GET", "/owners/{ownerId}", provenance),
+        MemberUsage("showOwner", "org.example.OwnerController", "owners", "findById", provenance),
+        RepositoryDeclaration(
+            qualifiedName = "org.example.OwnerRepository",
+            entityType = TypeReference("Owner"),
+            idType = TypeReference("Integer", "java.lang.Integer"),
             methods = listOf("findByLastName", "findById"),
-            provenance = prov,
+            provenance = provenance,
         ),
-        EntityDecl(
-            fqn = "org.example.Owner",
+        EntityDeclaration(
+            qualifiedName = "org.example.Owner",
             tableName = "owners",
             fields = listOf(
-                EntityField("lastName", TypeRef("String"), columnName = "last_name"),
-                EntityField("pets", TypeRef("Set", "java.util.Set", listOf(TypeRef("Pet"))), relation = "OneToMany"),
+                EntityField("lastName", TypeReference("String"), columnName = "last_name"),
+                EntityField("pets", TypeReference("Set", "java.util.Set", listOf(TypeReference("Pet"))), relation = "OneToMany"),
             ),
-            provenance = prov,
+            provenance = provenance,
         ),
-        TableDecl(
+        TableDeclaration(
             name = "pets",
             schema = null,
-            columns = listOf(ColumnDecl("id", "INTEGER", nullable = false), ColumnDecl("owner_id", "INTEGER")),
+            columns = listOf(ColumnDeclaration("id", "INTEGER", nullable = false), ColumnDeclaration("owner_id", "INTEGER")),
             foreignKeys = listOf(ForeignKey("owner_id", "owners", "id")),
-            provenance = prov.copy(file = "src/main/resources/db/schema.sql", adapter = "ddl@1"),
+            provenance = provenance.copy(file = "src/main/resources/db/schema.sql", adapter = "ddl@1"),
         ),
-        QueryDecl("org.example.OwnerRepository", "findByLastName", QueryKind.JPQL, "SELECT o FROM Owner o", prov),
+        QueryDeclaration("org.example.OwnerRepository", "findByLastName", QueryKind.JPQL, "SELECT o FROM Owner o", provenance),
     )
 
     @Test
@@ -68,9 +68,9 @@ class FactJsonTest {
 
     @Test
     fun `wire format is stable`() {
-        val fact = EndpointDecl("org.example.OwnerController", "showOwner", "GET", "/owners/{ownerId}", prov)
+        val fact = EndpointDeclaration("org.example.OwnerController", "showOwner", "GET", "/owners/{ownerId}", provenance)
         val expected = """
-            [{"type":"endpoint","ownerFqn":"org.example.OwnerController","handler":"showOwner","httpMethod":"GET",
+            [{"type":"endpoint","ownerQualifiedName":"org.example.OwnerController","handler":"showOwner","httpMethod":"GET",
               "path":"/owners/{ownerId}","provenance":{"file":"src/main/java/org/example/A.java","line":12,
               "adapter":"test@1","source":"STATIC","confidence":1.0}}]
         """
@@ -80,10 +80,10 @@ class FactJsonTest {
     @Test
     fun `fields with defaults may be omitted when reading`() {
         val handWritten = """
-            [{"type":"component","fqn":"org.example.OwnerService","kind":"SERVICE","annotations":["Service"],
+            [{"type":"component","qualifiedName":"org.example.OwnerService","kind":"SERVICE","annotations":["Service"],
               "provenance":{"file":"src/main/java/org/example/OwnerService.java","line":7,"adapter":"manual"}}]
         """
-        val fact = FactJson.decode(handWritten).single() as ComponentDecl
+        val fact = FactJson.decode(handWritten).single() as ComponentDeclaration
         assertEquals(Source.STATIC, fact.provenance.source)
         assertEquals(1.0, fact.provenance.confidence)
     }
@@ -91,13 +91,13 @@ class FactJsonTest {
     @Test
     fun `nullable fields may be omitted when reading`() {
         val handWritten = """
-            [{"type":"injection","ownerFqn":"org.example.OwnerController","typeRef":{"name":"OwnerRepository"},
+            [{"type":"injection","ownerQualifiedName":"org.example.OwnerController","typeReference":{"name":"OwnerRepository"},
               "via":"CONSTRUCTOR","provenance":{"file":"src/main/java/org/example/OwnerController.java","line":20,"adapter":"manual"}}]
         """
         val fact = FactJson.decode(handWritten).single() as InjectionPoint
         assertEquals(null, fact.qualifier)
         assertEquals(null, fact.fieldName)
-        assertEquals(null, fact.typeRef.fqn)
+        assertEquals(null, fact.typeReference.qualifiedName)
     }
 
     @Test

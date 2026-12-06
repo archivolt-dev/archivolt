@@ -1,6 +1,6 @@
 package dev.archivolt.core.port
 
-import dev.archivolt.core.ir.ComponentDecl
+import dev.archivolt.core.ir.ComponentDeclaration
 import dev.archivolt.core.ir.ComponentKind
 import dev.archivolt.core.ir.Fact
 import dev.archivolt.core.ir.Language
@@ -29,7 +29,7 @@ class PortsTest {
             file.lines.mapIndexedNotNull { i, line ->
                 if (line.startsWith("@Service")) {
                     val name = file.lines[i + 1].removePrefix("class ").substringBefore(" ")
-                    ComponentDecl(name, ComponentKind.SERVICE, listOf("Service"), Provenance(file.source.path, i + 1, "$id@1"))
+                    ComponentDeclaration(name, ComponentKind.SERVICE, listOf("Service"), Provenance(file.source.path, i + 1, "$id@1"))
                 } else {
                     null
                 }
@@ -41,7 +41,7 @@ class PortsTest {
         val parsed = LinesBackend.parse(SourceFile("src/A.java", Language.JAVA), "@Service\nclass OwnerService {}")
         val facts = if (ServiceAdapter.supports(parsed)) ServiceAdapter.extract(parsed) else emptyList()
         assertEquals(
-            listOf(ComponentDecl("OwnerService", ComponentKind.SERVICE, listOf("Service"), Provenance("src/A.java", 1, "toy-service@1"))),
+            listOf(ComponentDeclaration("OwnerService", ComponentKind.SERVICE, listOf("Service"), Provenance("src/A.java", 1, "toy-service@1"))),
             facts,
         )
     }

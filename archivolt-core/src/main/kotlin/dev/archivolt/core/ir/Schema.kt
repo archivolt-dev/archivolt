@@ -4,7 +4,7 @@ import dev.archivolt.core.ExperimentalArchivoltApi
 import kotlinx.serialization.Serializable
 
 /**
- * A persistent field of an [EntityDecl], read by the Spring Data JPA adapter from the entity class.
+ * A persistent field of an [EntityDeclaration], read by the Spring Data JPA adapter from the entity class.
  *
  * @property name field name in the class.
  * @property type declared type of the field.
@@ -16,13 +16,13 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class EntityField(
     val name: String,
-    val type: TypeRef,
+    val type: TypeReference,
     val columnName: String? = null,
     val relation: String? = null,
 )
 
 /**
- * A column of a [TableDecl], read by the schema extractor from DDL or migrations.
+ * A column of a [TableDeclaration], read by the schema extractor from DDL or migrations.
  *
  * @property name column name as in the schema.
  * @property dataType SQL type as written, e.g. `VARCHAR(30)`.
@@ -30,14 +30,14 @@ data class EntityField(
  */
 @ExperimentalArchivoltApi
 @Serializable
-data class ColumnDecl(
+data class ColumnDeclaration(
     val name: String,
     val dataType: String,
     val nullable: Boolean = true,
 )
 
 /**
- * A foreign key of a [TableDecl], read by the schema extractor from DDL or migrations.
+ * A foreign key of a [TableDeclaration], read by the schema extractor from DDL or migrations.
  *
  * @property column referencing column in the owning table.
  * @property referencedTable referenced table name.
