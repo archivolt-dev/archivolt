@@ -10,7 +10,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
 class FactJsonTest {
-    private val provenance = Provenance(file = "src/main/java/org/example/A.java", line = 12, adapter = "test@1")
+    private val provenance = Provenance(repositoryId = "spring-petclinic", file = "src/main/java/org/example/A.java", line = 12, adapter = "test@1")
 
     /** One fully populated sample per fact type, including nested types and nulls. */
     private val samples: List<Fact> = listOf(
@@ -71,7 +71,7 @@ class FactJsonTest {
         val fact = EndpointDeclaration("org.example.OwnerController", "showOwner", "GET", "/owners/{ownerId}", provenance)
         val expected = """
             [{"type":"endpoint","ownerQualifiedName":"org.example.OwnerController","handler":"showOwner","httpMethod":"GET",
-              "path":"/owners/{ownerId}","provenance":{"file":"src/main/java/org/example/A.java","line":12,
+              "path":"/owners/{ownerId}","provenance":{"repositoryId":"spring-petclinic","file":"src/main/java/org/example/A.java","line":12,
               "adapter":"test@1","source":"STATIC","confidence":1.0}}]
         """
         assertEquals(Json.parseToJsonElement(expected), Json.parseToJsonElement(FactJson.encode(listOf(fact))))
@@ -81,7 +81,7 @@ class FactJsonTest {
     fun `fields with defaults may be omitted when reading`() {
         val handWritten = """
             [{"type":"component","qualifiedName":"org.example.OwnerService","kind":"SERVICE","annotations":["Service"],
-              "provenance":{"file":"src/main/java/org/example/OwnerService.java","line":7,"adapter":"manual"}}]
+              "provenance":{"repositoryId":"spring-petclinic","file":"src/main/java/org/example/OwnerService.java","line":7,"adapter":"manual"}}]
         """
         val fact = FactJson.decode(handWritten).single() as ComponentDeclaration
         assertEquals(Source.STATIC, fact.provenance.source)
@@ -92,7 +92,7 @@ class FactJsonTest {
     fun `nullable fields may be omitted when reading`() {
         val handWritten = """
             [{"type":"injection","ownerQualifiedName":"org.example.OwnerController","typeReference":{"name":"OwnerRepository"},
-              "via":"CONSTRUCTOR","provenance":{"file":"src/main/java/org/example/OwnerController.java","line":20,"adapter":"manual"}}]
+              "via":"CONSTRUCTOR","provenance":{"repositoryId":"spring-petclinic","file":"src/main/java/org/example/OwnerController.java","line":20,"adapter":"manual"}}]
         """
         val fact = FactJson.decode(handWritten).single() as InjectionPoint
         assertEquals(null, fact.qualifier)
@@ -101,9 +101,32 @@ class FactJsonTest {
     }
 
     @Test
+    fun `fact without a repository cannot be read`() {
+        val withoutRepository = """
+            [{"type":"component","qualifiedName":"org.example.OwnerService","kind":"SERVICE","annotations":["Service"],
+              "provenance":{"file":"src/main/java/org/example/OwnerService.java","line":7,"adapter":"manual"}}]
+        """
+        assertFailsWith<SerializationException> { FactJson.decode(withoutRepository) }
+    }
+
+    @Test
+    fun `fact with a blank repository cannot be read`() {
+        val blankRepository = """
+            [{"type":"component","qualifiedName":"org.example.OwnerService","kind":"SERVICE","annotations":["Service"],
+              "provenance":{"repositoryId":" ","file":"src/main/java/org/example/OwnerService.java","line":7,"adapter":"manual"}}]
+        """
+        assertFailsWith<SerializationException> { FactJson.decode(blankRepository) }
+    }
+
+    @Test
+    fun `provenance with a blank repository cannot be built`() {
+        assertFailsWith<IllegalArgumentException> { Provenance(repositoryId = "", file = "a", line = 1, adapter = "x") }
+    }
+
+    @Test
     fun `unknown fact type is rejected`() {
         assertFailsWith<SerializationException> {
-            FactJson.decode("""[{"type":"nope","provenance":{"file":"a","line":1,"adapter":"x"}}]""")
+            FactJson.decode("""[{"type":"nope","provenance":{"repositoryId":"r","file":"a","line":1,"adapter":"x"}}]""")
         }
     }
 }
