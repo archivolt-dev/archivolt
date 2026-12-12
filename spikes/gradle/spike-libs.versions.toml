@@ -1,6 +1,9 @@
 # Libraries evaluated in spikes. Versions checked on Maven Central on 2026-12-12.
 [versions]
 jtreesitter = "0.27.0"
+javaparser = "3.28.2"
 
 [libraries]
 jtreesitter = { module = "io.github.tree-sitter:jtreesitter", version.ref = "jtreesitter" }
+javaparser-core = { module = "com.github.javaparser:javaparser-core", version.ref = "javaparser" }
+javaparser-symbol-solver = { module = "com.github.javaparser:javaparser-symbol-solver-core", version.ref = "javaparser" }

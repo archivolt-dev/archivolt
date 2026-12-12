@@ -1,0 +1,19 @@
+{
+    "candidate": "javaparser",
+    "files": 54,
+    "warmupRuns": 5,
+    "millisecondsPerRun": [
+        131,
+        138,
+        122,
+        114,
+        100,
+        116,
+        116,
+        102,
+        108,
+        116
+    ],
+    "medianMilliseconds": 116,
+    "peakHeapMegabytes": 118
+}

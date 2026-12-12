@@ -1,0 +1,631 @@
+[
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e01.InvoiceArchiver",
+        "kind": "SERVICE",
+        "annotations": [
+            "Service"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E01_FieldInjection.java",
+            "line": 8,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e01.InvoiceArchiver",
+        "typeReference": {
+            "name": "InvoiceStore",
+            "qualifiedName": "edgecases.e01.InvoiceStore",
+            "typeArguments": []
+        },
+        "via": "FIELD",
+        "qualifier": null,
+        "fieldName": "invoiceStore",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E01_FieldInjection.java",
+            "line": 11,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e02.TariffCalculator",
+        "kind": "COMPONENT",
+        "annotations": [
+            "Component"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E02_SetterInjection.java",
+            "line": 8,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e02.TariffCalculator",
+        "typeReference": {
+            "name": "RateTable",
+            "qualifiedName": "edgecases.e02.RateTable",
+            "typeArguments": []
+        },
+        "via": "SETTER",
+        "qualifier": null,
+        "fieldName": "rateTable",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E02_SetterInjection.java",
+            "line": 14,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e03.ThermalLabelPrinter",
+        "kind": "COMPONENT",
+        "annotations": [
+            "Component"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E03_QualifierTwoImplementations.java",
+            "line": 13,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e03.LaserLabelPrinter",
+        "kind": "COMPONENT",
+        "annotations": [
+            "Component"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E03_QualifierTwoImplementations.java",
+            "line": 19,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e03.ParcelLabelService",
+        "kind": "SERVICE",
+        "annotations": [
+            "Service"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E03_QualifierTwoImplementations.java",
+            "line": 25,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e03.ParcelLabelService",
+        "typeReference": {
+            "name": "LabelPrinter",
+            "qualifiedName": "edgecases.e03.LabelPrinter",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": "thermalPrinter",
+        "fieldName": "labelPrinter",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E03_QualifierTwoImplementations.java",
+            "line": 29,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e04.CustomsDeclarationService",
+        "kind": "SERVICE",
+        "annotations": [
+            "Service",
+            "RequiredArgsConstructor"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E04_LombokRequiredArgsConstructor.java",
+            "line": 9,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e04.CustomsDeclarationService",
+        "typeReference": {
+            "name": "DeclarationRepository",
+            "qualifiedName": "edgecases.e04.DeclarationRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "declarationRepository",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E04_LombokRequiredArgsConstructor.java",
+            "line": 11,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e04.CustomsDeclarationService",
+        "typeReference": {
+            "name": "ExchangeRateClient",
+            "qualifiedName": "edgecases.e04.ExchangeRateClient",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "exchangeRateClient",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E04_LombokRequiredArgsConstructor.java",
+            "line": 12,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e05.WarehouseConfiguration",
+        "kind": "CONFIGURATION",
+        "annotations": [
+            "Configuration"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E05_BeanInConfiguration.java",
+            "line": 9,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "java.time.Clock",
+        "kind": "BEAN",
+        "annotations": [
+            "Bean"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E05_BeanInConfiguration.java",
+            "line": 12,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e05.StockLevelPolicy",
+        "kind": "BEAN",
+        "annotations": [
+            "Bean"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E05_BeanInConfiguration.java",
+            "line": 17,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e06.ShipmentController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "RestController",
+            "RequestMapping"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 14,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e06.ShipmentController",
+        "handler": "listShipments",
+        "httpMethod": "GET",
+        "path": "/api/shipments",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 17,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e06.ShipmentController",
+        "handler": "showShipment",
+        "httpMethod": "GET",
+        "path": "/api/shipments/{shipmentId}",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 22,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e06.ShipmentController",
+        "handler": "createShipment",
+        "httpMethod": "POST",
+        "path": "/api/shipments",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 27,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e06.ShipmentController",
+        "handler": "cancelShipment",
+        "httpMethod": "PUT",
+        "path": "/api/shipments/{shipmentId}/cancel",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 32,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e06.ShipmentController",
+        "handler": "deleteShipment",
+        "httpMethod": "DELETE",
+        "path": "/api/shipments/{shipmentId}",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E06_ClassLevelRequestMapping.java",
+            "line": 36,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "edgecases.e07.CargoManifest",
+        "tableName": "cargo_manifests",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Long",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "vesselName",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E07_TableName.java",
+            "line": 10,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "edgecases.e07.DockSlot",
+        "tableName": null,
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Long",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "slotNumber",
+                "type": {
+                    "name": "int",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E07_TableName.java",
+            "line": 19,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "edgecases.e08.Container",
+        "tableName": "containers",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Long",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": "container_id",
+                "relation": null
+            },
+            {
+                "name": "isoCode",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": "iso_code",
+                "relation": null
+            },
+            {
+                "name": "inspectedOn",
+                "type": {
+                    "name": "LocalDate",
+                    "qualifiedName": "java.time.LocalDate",
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E08_ColumnName.java",
+            "line": 13,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "edgecases.e09.BerthBooking",
+        "tableName": "berth_bookings",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Long",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "createdAt",
+                "type": {
+                    "name": "Instant",
+                    "qualifiedName": "java.time.Instant",
+                    "typeArguments": []
+                },
+                "columnName": "created_at",
+                "relation": null
+            },
+            {
+                "name": "berthCode",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E09_MappedSuperclass.java",
+            "line": 23,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e12.RouteOptimizer",
+        "kind": "SERVICE",
+        "annotations": [
+            "Service"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E12_MultipleConstructors.java",
+            "line": 8,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e12.RouteOptimizer",
+        "typeReference": {
+            "name": "DistanceMatrix",
+            "qualifiedName": "edgecases.e12.DistanceMatrix",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "distanceMatrix",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E12_MultipleConstructors.java",
+            "line": 18,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "edgecases.e12.RouteOptimizer",
+        "typeReference": {
+            "name": "TrafficFeed",
+            "qualifiedName": "edgecases.e12.TrafficFeed",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "trafficFeed",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E12_MultipleConstructors.java",
+            "line": 18,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "edgecases.e13.ReportController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E13_PathVariants.java",
+            "line": 9,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e13.ReportController",
+        "handler": "listReports",
+        "httpMethod": "GET",
+        "path": "reports",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E13_PathVariants.java",
+            "line": 12,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e13.ReportController",
+        "handler": "dailyReport",
+        "httpMethod": "GET",
+        "path": "/reports/daily",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E13_PathVariants.java",
+            "line": 17,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e13.ReportController",
+        "handler": "dailyReport",
+        "httpMethod": "GET",
+        "path": "/reports/today",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E13_PathVariants.java",
+            "line": 17,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "edgecases.e13.ReportController",
+        "handler": "exportReports",
+        "httpMethod": "POST",
+        "path": "/reports/export",
+        "provenance": {
+            "repositoryId": "spike-edge-cases",
+            "file": "java/E13_PathVariants.java",
+            "line": 22,
+            "adapter": "javaparser-parse-only",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    }
+]

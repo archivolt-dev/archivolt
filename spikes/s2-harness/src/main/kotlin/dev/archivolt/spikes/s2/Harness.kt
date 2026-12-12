@@ -39,6 +39,10 @@ data class PerformanceReport(
 @Serializable
 data class RobustnessReport(val candidate: String, val recallByFile: Map<String, Double>, val failures: Map<String, String>) {
     val meanRecall: Double get() = recallByFile.values.average()
+
+    /** Mean recall per language (`java`, `kotlin`), so a single-language candidate is not judged on the other. */
+    val meanRecallByLanguage: Map<String, Double>
+        get() = recallByFile.entries.groupBy { if (it.key.endsWith(".kt")) "kotlin" else "java" }.mapValues { (_, e) -> e.map { it.value }.average() }
 }
 
 class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
@@ -136,7 +140,7 @@ class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
     private fun robustnessSummary(report: RobustnessReport) = buildString {
         appendLine()
         appendLine("## Robustness (recall on the original case)")
-        appendLine("Mean: ${"%.3f".format(report.meanRecall)}")
+        appendLine("Mean: ${"%.3f".format(report.meanRecall)}; by language: " + report.meanRecallByLanguage.entries.joinToString { "${it.key} ${"%.3f".format(it.value)}" })
         report.recallByFile.forEach { (file, recall) -> appendLine("- $file: ${"%.3f".format(recall)}") }
         report.failures.forEach { (file, failure) -> appendLine("- failure in $file: $failure") }
     }

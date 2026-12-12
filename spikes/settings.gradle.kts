@@ -29,4 +29,5 @@ includeBuild("..")
 include(
     "s2-harness",
     "s2-treesitter",
+    "s2-javaparser",
 )
