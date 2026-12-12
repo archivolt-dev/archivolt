@@ -64,11 +64,25 @@ class SpikeGroundTruthTest {
     }
 
     @Test
+    fun `each expected-facts file belongs to one source repository`() {
+        val repositoryOf = mapOf(
+            "c1-petclinic.json" to "spring-petclinic",
+            "c3-petclinic-kotlin.json" to "spring-petclinic-kotlin",
+            "edge-cases.json" to "spike-edge-cases",
+        )
+        for ((name, repositoryId) in repositoryOf) {
+            val facts = expectedFacts(name) ?: continue
+            assertEquals(setOf(repositoryId), facts.map { it.provenance.repositoryId }.toSet(), name)
+        }
+        val unknown = groundTruth.listFiles { file -> file.extension == "json" }.orEmpty().map { it.name } - repositoryOf.keys
+        assertEquals(emptyList(), unknown, "expected-facts files missing from the repository map")
+    }
+
+    @Test
     fun `edge-case facts point at existing files and cover every case`() {
         val facts = expectedFacts("edge-cases.json") ?: return
         val referenced = facts.map { it.provenance.file }.toSet()
         assertEquals(emptySet(), referenced - sourceFiles(), "facts point at files that do not exist")
         assertEquals(emptySet(), cases.map { it.file }.toSet() - referenced, "cases without expected facts")
-        assertEquals(setOf("spike-edge-cases"), facts.map { it.provenance.repositoryId }.toSet())
     }
 }
