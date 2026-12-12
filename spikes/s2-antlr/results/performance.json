@@ -1,0 +1,19 @@
+{
+    "candidate": "antlr",
+    "files": 54,
+    "warmupRuns": 5,
+    "millisecondsPerRun": [
+        296,
+        276,
+        268,
+        341,
+        331,
+        280,
+        359,
+        266,
+        321,
+        273
+    ],
+    "medianMilliseconds": 296,
+    "peakHeapMegabytes": 151
+}

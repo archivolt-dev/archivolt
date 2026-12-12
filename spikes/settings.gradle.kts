@@ -31,4 +31,5 @@ include(
     "s2-treesitter",
     "s2-javaparser",
     "s2-kotlinpsi",
+    "s2-antlr",
 )
