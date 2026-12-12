@@ -1,19 +1,58 @@
 {
     "candidate": "javaparser-parse-only",
-    "files": 54,
     "warmupRuns": 5,
-    "millisecondsPerRun": [
-        29,
-        32,
-        23,
-        26,
-        30,
-        28,
-        29,
-        29,
-        27,
-        28
-    ],
-    "medianMilliseconds": 29,
-    "peakHeapMegabytes": 130
+    "byScope": {
+        "all": {
+            "files": 54,
+            "millisecondsPerRun": [
+                26,
+                25,
+                25,
+                20,
+                23,
+                26,
+                24,
+                23,
+                24,
+                22
+            ],
+            "medianMilliseconds": 24,
+            "medianAllocatedMegabytes": 11.403244018554688
+        },
+        "java": {
+            "files": 30,
+            "millisecondsPerRun": [
+                24,
+                24,
+                27,
+                21,
+                22,
+                26,
+                20,
+                24,
+                24,
+                18
+            ],
+            "medianMilliseconds": 24,
+            "medianAllocatedMegabytes": 11.365982055664062
+        },
+        "kotlin": {
+            "files": 24,
+            "millisecondsPerRun": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+            ],
+            "medianMilliseconds": 0,
+            "medianAllocatedMegabytes": 1.6021728515625E-4
+        }
+    },
+    "peakHeapMegabytes": 200
 }

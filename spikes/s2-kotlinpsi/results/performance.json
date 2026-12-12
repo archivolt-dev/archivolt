@@ -1,19 +1,58 @@
 {
     "candidate": "kotlinpsi",
-    "files": 54,
     "warmupRuns": 5,
-    "millisecondsPerRun": [
-        63,
-        58,
-        57,
-        52,
-        61,
-        55,
-        60,
-        67,
-        49,
-        46
-    ],
-    "medianMilliseconds": 58,
+    "byScope": {
+        "all": {
+            "files": 54,
+            "millisecondsPerRun": [
+                80,
+                67,
+                65,
+                67,
+                57,
+                58,
+                58,
+                51,
+                49,
+                46
+            ],
+            "medianMilliseconds": 58,
+            "medianAllocatedMegabytes": 10.475692749023438
+        },
+        "java": {
+            "files": 30,
+            "millisecondsPerRun": [
+                36,
+                31,
+                28,
+                26,
+                26,
+                33,
+                21,
+                25,
+                30,
+                25
+            ],
+            "medianMilliseconds": 28,
+            "medianAllocatedMegabytes": 7.846641540527344
+        },
+        "kotlin": {
+            "files": 24,
+            "millisecondsPerRun": [
+                16,
+                12,
+                14,
+                11,
+                12,
+                12,
+                13,
+                12,
+                10,
+                10
+            ],
+            "medianMilliseconds": 12,
+            "medianAllocatedMegabytes": 2.4859695434570312
+        }
+    },
     "peakHeapMegabytes": 31
 }

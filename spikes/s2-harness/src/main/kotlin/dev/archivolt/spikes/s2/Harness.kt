@@ -2,6 +2,8 @@ package dev.archivolt.spikes.s2
 
 import dev.archivolt.core.ir.Fact
 import dev.archivolt.core.ir.FactJson
+import dev.archivolt.core.ir.Language
+import dev.archivolt.core.port.SourceFile
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.lang.management.ManagementFactory
@@ -24,15 +26,23 @@ data class AccuracyReport(
     val falseNegatives: Map<String, List<String>>,
 )
 
-/** Parsing time and memory over the whole of C1 and C3, repeated as the S2 card asks. */
+/** Parsing time and memory over C1 and C3, repeated as the S2 card asks; measured for all files and per language. */
 @Serializable
 data class PerformanceReport(
     val candidate: String,
-    val files: Int,
     val warmupRuns: Int,
+    val byScope: Map<String, ScopePerformance>,
+    /** Peak heap over the measured runs of all files; rough, kept for reference next to the allocation figures. */
+    val peakHeapMegabytes: Long,
+)
+
+@Serializable
+data class ScopePerformance(
+    val files: Int,
     val millisecondsPerRun: List<Long>,
     val medianMilliseconds: Long,
-    val peakHeapMegabytes: Long,
+    /** JVM heap allocated by the measuring thread per run (median); native memory (tree-sitter) is not included. */
+    val medianAllocatedMegabytes: Double,
 )
 
 /** Recall on the expected facts of the original case, per broken file of the robustness set. */
@@ -80,25 +90,38 @@ class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
         return report to produced
     }
 
-    /** Parses all of C1 and C3 [runs] times after [warmupRuns] warm-up runs; reports wall time and peak heap. */
+    /** Parses C1 and C3 [runs] times after [warmupRuns] warm-up runs: all files, then Java and Kotlin files separately. */
     fun performance(candidate: Candidate, runs: Int = 10, warmupRuns: Int = 5): PerformanceReport {
         val sources = corpus.sources().filter { it.repositoryId != "spike-edge-cases" }.map { it to it.files() }
-        repeat(warmupRuns) { sources.forEach { (source, files) -> candidate.extract(source.root, files) } }
-        val heapPools = ManagementFactory.getMemoryPoolMXBeans().filter { it.type == MemoryType.HEAP }
-        System.gc()
-        heapPools.forEach { it.resetPeakUsage() }
-        val times = (1..runs).map {
-            measureTimedValue { sources.forEach { (source, files) -> candidate.extract(source.root, files) } }.duration.inWholeMilliseconds
-        }
-        val peakHeap = heapPools.sumOf { it.peakUsage.used } / (1024 * 1024)
-        return PerformanceReport(
-            candidate = candidate.name,
-            files = sources.sumOf { it.second.size },
-            warmupRuns = warmupRuns,
-            millisecondsPerRun = times,
-            medianMilliseconds = times.sorted()[times.size / 2],
-            peakHeapMegabytes = peakHeap,
+        val scopes = mapOf<String, (SourceFile) -> Boolean>(
+            "all" to { true },
+            "java" to { it.language == Language.JAVA },
+            "kotlin" to { it.language == Language.KOTLIN },
         )
+        val threads = ManagementFactory.getThreadMXBean() as com.sun.management.ThreadMXBean
+        val heapPools = ManagementFactory.getMemoryPoolMXBeans().filter { it.type == MemoryType.HEAP }
+        var peakHeap = 0L
+        val byScope = scopes.mapValues { (scope, include) ->
+            val selected = sources.map { (source, files) -> source to files.filter(include) }
+            val pass = { selected.forEach { (source, files) -> candidate.extract(source.root, files) } }
+            repeat(warmupRuns) { pass() }
+            System.gc()
+            heapPools.forEach { it.resetPeakUsage() }
+            val measured = (1..runs).map {
+                val before = threads.currentThreadAllocatedBytes
+                val time = measureTimedValue { pass() }.duration.inWholeMilliseconds
+                time to (threads.currentThreadAllocatedBytes - before)
+            }
+            if (scope == "all") peakHeap = heapPools.sumOf { it.peakUsage.used } / (1024 * 1024)
+            val times = measured.map { it.first }
+            ScopePerformance(
+                files = selected.sumOf { it.second.size },
+                millisecondsPerRun = times,
+                medianMilliseconds = times.sorted()[times.size / 2],
+                medianAllocatedMegabytes = measured.map { it.second }.sorted()[runs / 2] / (1024.0 * 1024.0),
+            )
+        }
+        return PerformanceReport(candidate.name, warmupRuns, byScope, peakHeap)
     }
 
     /**
@@ -156,7 +179,10 @@ class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
             appendLine("| $cell | ${s.truePositives} | ${s.falsePositives} | ${s.falseNegatives} | ${"%.3f".format(s.precision)} | ${"%.3f".format(s.recall)} | ${"%.3f".format(s.f1)} |")
         }
         appendLine()
-        appendLine("Performance: ${performance.files} files, median ${performance.medianMilliseconds} ms per run (${performance.millisecondsPerRun}), peak heap ${performance.peakHeapMegabytes} MB")
+        performance.byScope.forEach { (scope, p) ->
+            appendLine("Performance [$scope]: ${p.files} files, median ${p.medianMilliseconds} ms, allocated ${"%.1f".format(p.medianAllocatedMegabytes)} MB per run ${p.millisecondsPerRun}")
+        }
+        appendLine("Peak heap (all files): ${performance.peakHeapMegabytes} MB")
         for (source in accuracy.falseNegatives.keys) {
             appendLine()
             appendLine("## $source")

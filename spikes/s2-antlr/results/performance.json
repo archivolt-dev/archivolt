@@ -1,19 +1,58 @@
 {
     "candidate": "antlr",
-    "files": 54,
     "warmupRuns": 5,
-    "millisecondsPerRun": [
-        296,
-        276,
-        268,
-        341,
-        331,
-        280,
-        359,
-        266,
-        321,
-        273
-    ],
-    "medianMilliseconds": 296,
-    "peakHeapMegabytes": 151
+    "byScope": {
+        "all": {
+            "files": 54,
+            "millisecondsPerRun": [
+                376,
+                349,
+                328,
+                346,
+                350,
+                309,
+                268,
+                344,
+                280,
+                272
+            ],
+            "medianMilliseconds": 344,
+            "medianAllocatedMegabytes": 288.0678253173828
+        },
+        "java": {
+            "files": 30,
+            "millisecondsPerRun": [
+                27,
+                19,
+                23,
+                23,
+                26,
+                23,
+                23,
+                23,
+                23,
+                28
+            ],
+            "medianMilliseconds": 23,
+            "medianAllocatedMegabytes": 21.426284790039062
+        },
+        "kotlin": {
+            "files": 24,
+            "millisecondsPerRun": [
+                251,
+                252,
+                262,
+                289,
+                281,
+                306,
+                271,
+                310,
+                240,
+                254
+            ],
+            "medianMilliseconds": 271,
+            "medianAllocatedMegabytes": 266.6038131713867
+        }
+    },
+    "peakHeapMegabytes": 143
 }

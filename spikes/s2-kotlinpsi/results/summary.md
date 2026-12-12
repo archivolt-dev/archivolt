@@ -11,7 +11,10 @@ Mean F1 (3 rules x 2 languages): 1,000
 | R3_ENTITY_TO_TABLE/java | 46 | 0 | 0 | 1,000 | 1,000 | 1,000 |
 | R3_ENTITY_TO_TABLE/kotlin | 45 | 0 | 0 | 1,000 | 1,000 | 1,000 |
 
-Performance: 54 files, median 58 ms per run ([63, 58, 57, 52, 61, 55, 60, 67, 49, 46]), peak heap 31 MB
+Performance [all]: 54 files, median 58 ms, allocated 10,5 MB per run [80, 67, 65, 67, 57, 58, 58, 51, 49, 46]
+Performance [java]: 30 files, median 28 ms, allocated 7,8 MB per run [36, 31, 28, 26, 26, 33, 21, 25, 30, 25]
+Performance [kotlin]: 24 files, median 12 ms, allocated 2,5 MB per run [16, 12, 14, 11, 12, 12, 13, 12, 10, 10]
+Peak heap (all files): 31 MB
 
 ## spring-petclinic
 False negatives:
