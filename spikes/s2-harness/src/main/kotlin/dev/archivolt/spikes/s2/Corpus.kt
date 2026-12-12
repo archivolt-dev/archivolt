@@ -34,7 +34,7 @@ data class CorpusSource(
 }
 
 /** Locations of the corpus inside the Archivolt repository, and checkouts of the pinned reference projects. */
-class Corpus(private val repository: Path, private val cache: Path) {
+class Corpus(val repository: Path, private val cache: Path) {
     private val corpus = repository.resolve("corpus")
 
     fun sources(): List<CorpusSource> = listOf(

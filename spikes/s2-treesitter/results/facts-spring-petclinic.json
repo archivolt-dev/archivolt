@@ -1,0 +1,987 @@
+[
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.PetClinicApplication",
+        "kind": "CONFIGURATION",
+        "annotations": [
+            "SpringBootApplication",
+            "ImportRuntimeHints"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/PetClinicApplication.java",
+            "line": 30,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.Owner",
+        "tableName": "owners",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "firstName",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "lastName",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "address",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "city",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "telephone",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "pets",
+                "type": {
+                    "name": "List",
+                    "qualifiedName": null,
+                    "typeArguments": [
+                        {
+                            "name": "Pet",
+                            "qualifiedName": "org.springframework.samples.petclinic.owner.Pet",
+                            "typeArguments": []
+                        }
+                    ]
+                },
+                "columnName": "owner_id",
+                "relation": "OneToMany"
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/Owner.java",
+            "line": 50,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 49,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "typeReference": {
+            "name": "OwnerRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.OwnerRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "owners",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 55,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "initCreationForm",
+        "httpMethod": "GET",
+        "path": "/owners/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 73,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "processCreationForm",
+        "httpMethod": "POST",
+        "path": "/owners/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 78,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "initFindForm",
+        "httpMethod": "GET",
+        "path": "/owners/find",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 90,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "processFindForm",
+        "httpMethod": "GET",
+        "path": "/owners",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 95,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "initUpdateOwnerForm",
+        "httpMethod": "GET",
+        "path": "/owners/{ownerId}/edit",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 149,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "processUpdateOwnerForm",
+        "httpMethod": "POST",
+        "path": "/owners/{ownerId}/edit",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 154,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.OwnerController",
+        "handler": "showOwner",
+        "httpMethod": "GET",
+        "path": "/owners/{ownerId}",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerController.java",
+            "line": 179,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "repository",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.OwnerRepository",
+        "entityType": {
+            "name": "Owner",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.Owner",
+            "typeArguments": []
+        },
+        "idType": {
+            "name": "Integer",
+            "qualifiedName": null,
+            "typeArguments": []
+        },
+        "methods": [
+            "findByLastNameStartingWith",
+            "findById"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/OwnerRepository.java",
+            "line": 36,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.Pet",
+        "tableName": "pets",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "name",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "birthDate",
+                "type": {
+                    "name": "LocalDate",
+                    "qualifiedName": "java.time.LocalDate",
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "type",
+                "type": {
+                    "name": "PetType",
+                    "qualifiedName": "org.springframework.samples.petclinic.owner.PetType",
+                    "typeArguments": []
+                },
+                "columnName": "type_id",
+                "relation": "ManyToOne"
+            },
+            {
+                "name": "visits",
+                "type": {
+                    "name": "Set",
+                    "qualifiedName": null,
+                    "typeArguments": [
+                        {
+                            "name": "Visit",
+                            "qualifiedName": "org.springframework.samples.petclinic.owner.Visit",
+                            "typeArguments": []
+                        }
+                    ]
+                },
+                "columnName": "pet_id",
+                "relation": "OneToMany"
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/Pet.java",
+            "line": 46,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller",
+            "RequestMapping"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 49,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "typeReference": {
+            "name": "OwnerRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.OwnerRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "owners",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 57,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "typeReference": {
+            "name": "PetTypeRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.PetTypeRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "types",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 57,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "handler": "initCreationForm",
+        "httpMethod": "GET",
+        "path": "/owners/{ownerId}/pets/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 101,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "handler": "processCreationForm",
+        "httpMethod": "POST",
+        "path": "/owners/{ownerId}/pets/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 108,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "handler": "initUpdateForm",
+        "httpMethod": "GET",
+        "path": "/owners/{ownerId}/pets/{petId}/edit",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 140,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetController",
+        "handler": "processUpdateForm",
+        "httpMethod": "POST",
+        "path": "/owners/{ownerId}/pets/{petId}/edit",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetController.java",
+            "line": 145,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.PetType",
+        "tableName": "types",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "name",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetType.java",
+            "line": 28,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+        "kind": "COMPONENT",
+        "annotations": [
+            "Component"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+            "line": 37,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.PetTypeFormatter",
+        "typeReference": {
+            "name": "PetTypeRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.PetTypeRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "types",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeFormatter.java",
+            "line": 41,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "repository",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.PetTypeRepository",
+        "entityType": {
+            "name": "PetType",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.PetType",
+            "typeArguments": []
+        },
+        "idType": {
+            "name": "Integer",
+            "qualifiedName": null,
+            "typeArguments": []
+        },
+        "methods": [
+            "findPetTypes"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/PetTypeRepository.java",
+            "line": 30,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.Visit",
+        "tableName": "visits",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "date",
+                "type": {
+                    "name": "LocalDate",
+                    "qualifiedName": "java.time.LocalDate",
+                    "typeArguments": []
+                },
+                "columnName": "visit_date",
+                "relation": null
+            },
+            {
+                "name": "description",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/Visit.java",
+            "line": 37,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.owner.VisitController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "line": 43,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.VisitController",
+        "typeReference": {
+            "name": "OwnerRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.owner.OwnerRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "owners",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "line": 47,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.VisitController",
+        "handler": "initNewVisitForm",
+        "httpMethod": "GET",
+        "path": "/owners/{ownerId}/pets/{petId}/visits/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "line": 91,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.owner.VisitController",
+        "handler": "processNewVisitForm",
+        "httpMethod": "POST",
+        "path": "/owners/{ownerId}/pets/{petId}/visits/new",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/owner/VisitController.java",
+            "line": 98,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.system.CacheConfiguration",
+        "kind": "CONFIGURATION",
+        "annotations": [
+            "Configuration",
+            "EnableCaching"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+            "line": 33,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.boot.cache.autoconfigure.JCacheManagerCustomizer",
+        "kind": "BEAN",
+        "annotations": [
+            "Bean"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/CacheConfiguration.java",
+            "line": 36,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.system.CrashController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/CrashController.java",
+            "line": 29,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.system.CrashController",
+        "handler": "triggerException",
+        "httpMethod": "GET",
+        "path": "/oups",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/CrashController.java",
+            "line": 32,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.system.WebConfiguration",
+        "kind": "CONFIGURATION",
+        "annotations": [
+            "Configuration"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/WebConfiguration.java",
+            "line": 40,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.web.servlet.LocaleResolver",
+        "kind": "BEAN",
+        "annotations": [
+            "Bean"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/WebConfiguration.java",
+            "line": 48,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.system.WelcomeController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java",
+            "line": 23,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.system.WelcomeController",
+        "handler": "welcome",
+        "httpMethod": "GET",
+        "path": "/",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/system/WelcomeController.java",
+            "line": 26,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.vet.Specialty",
+        "tableName": "specialties",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "name",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/Specialty.java",
+            "line": 30,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "entity",
+        "qualifiedName": "org.springframework.samples.petclinic.vet.Vet",
+        "tableName": "vets",
+        "fields": [
+            {
+                "name": "id",
+                "type": {
+                    "name": "Integer",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "firstName",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "lastName",
+                "type": {
+                    "name": "String",
+                    "qualifiedName": null,
+                    "typeArguments": []
+                },
+                "columnName": null,
+                "relation": null
+            },
+            {
+                "name": "specialties",
+                "type": {
+                    "name": "Set",
+                    "qualifiedName": null,
+                    "typeArguments": [
+                        {
+                            "name": "Specialty",
+                            "qualifiedName": "org.springframework.samples.petclinic.vet.Specialty",
+                            "typeArguments": []
+                        }
+                    ]
+                },
+                "columnName": null,
+                "relation": "ManyToMany"
+            }
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/Vet.java",
+            "line": 45,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "component",
+        "qualifiedName": "org.springframework.samples.petclinic.vet.VetController",
+        "kind": "CONTROLLER",
+        "annotations": [
+            "Controller"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+            "line": 37,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "injection",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.vet.VetController",
+        "typeReference": {
+            "name": "VetRepository",
+            "qualifiedName": "org.springframework.samples.petclinic.vet.VetRepository",
+            "typeArguments": []
+        },
+        "via": "CONSTRUCTOR",
+        "qualifier": null,
+        "fieldName": "vetRepository",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+            "line": 41,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.vet.VetController",
+        "handler": "showVetList",
+        "httpMethod": "GET",
+        "path": "/vets.html",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+            "line": 46,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "endpoint",
+        "ownerQualifiedName": "org.springframework.samples.petclinic.vet.VetController",
+        "handler": "showResourcesVetList",
+        "httpMethod": "GET",
+        "path": "/vets",
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/VetController.java",
+            "line": 73,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    },
+    {
+        "type": "repository",
+        "qualifiedName": "org.springframework.samples.petclinic.vet.VetRepository",
+        "entityType": {
+            "name": "Vet",
+            "qualifiedName": "org.springframework.samples.petclinic.vet.Vet",
+            "typeArguments": []
+        },
+        "idType": {
+            "name": "Integer",
+            "qualifiedName": null,
+            "typeArguments": []
+        },
+        "methods": [
+            "findAll",
+            "findAll"
+        ],
+        "provenance": {
+            "repositoryId": "spring-petclinic",
+            "file": "src/main/java/org/springframework/samples/petclinic/vet/VetRepository.java",
+            "line": 38,
+            "adapter": "treesitter",
+            "source": "STATIC",
+            "confidence": 1.0
+        }
+    }
+]

@@ -26,4 +26,7 @@ rootProject.name = "archivolt-spikes"
 
 includeBuild("..")
 
-include("s2-harness")
+include(
+    "s2-harness",
+    "s2-treesitter",
+)

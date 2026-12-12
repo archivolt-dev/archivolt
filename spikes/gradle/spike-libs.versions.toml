@@ -1,4 +1,6 @@
 # Libraries evaluated in spikes. Versions checked on Maven Central on 2026-12-12.
 [versions]
+jtreesitter = "0.27.0"
 
 [libraries]
+jtreesitter = { module = "io.github.tree-sitter:jtreesitter", version.ref = "jtreesitter" }

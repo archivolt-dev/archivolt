@@ -1,0 +1,19 @@
+{
+    "candidate": "treesitter",
+    "files": 54,
+    "warmupRuns": 5,
+    "millisecondsPerRun": [
+        81,
+        75,
+        82,
+        51,
+        45,
+        40,
+        44,
+        40,
+        35,
+        36
+    ],
+    "medianMilliseconds": 45,
+    "peakHeapMegabytes": 62
+}

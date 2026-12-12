@@ -35,6 +35,12 @@ data class PerformanceReport(
     val peakHeapMegabytes: Long,
 )
 
+/** Recall on the expected facts of the original case, per broken file of the robustness set. */
+@Serializable
+data class RobustnessReport(val candidate: String, val recallByFile: Map<String, Double>, val failures: Map<String, String>) {
+    val meanRecall: Double get() = recallByFile.values.average()
+}
+
 class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
     private val json = Json { prettyPrint = true }
 
@@ -71,7 +77,7 @@ class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
     }
 
     /** Parses all of C1 and C3 [runs] times after [warmupRuns] warm-up runs; reports wall time and peak heap. */
-    fun performance(candidate: Candidate, runs: Int = 10, warmupRuns: Int = 2): PerformanceReport {
+    fun performance(candidate: Candidate, runs: Int = 10, warmupRuns: Int = 5): PerformanceReport {
         val sources = corpus.sources().filter { it.repositoryId != "spike-edge-cases" }.map { it to it.files() }
         repeat(warmupRuns) { sources.forEach { (source, files) -> candidate.extract(source.root, files) } }
         val heapPools = ManagementFactory.getMemoryPoolMXBeans().filter { it.type == MemoryType.HEAP }
@@ -91,16 +97,48 @@ class Harness(private val corpus: Corpus = Corpus.ofRepository()) {
         )
     }
 
-    /** Runs accuracy and performance and writes everything to [output]. */
+    /**
+     * Runs [candidate] on each broken file of `spikes/s2-harness/robustness/` alone and measures recall on the
+     * expected facts of the case it was copied from. A crash counts as recall 0 and is recorded.
+     */
+    fun robustness(candidate: Candidate): RobustnessReport {
+        val root = corpus.repository.resolve("spikes/s2-harness/robustness")
+        val source = CorpusSource("spike-edge-cases", root, listOf("java", "kotlin"), corpus.repository.resolve("corpus/spike-gt/edge-cases.json"))
+        val expectedFacts = FactJson.decode(source.groundTruth.readText())
+        val recall = mutableMapOf<String, Double>()
+        val failures = mutableMapOf<String, String>()
+        for (file in source.files()) {
+            val case = file.path.substringAfterLast('/').substringBefore('_')
+            val expected = Matching.keys(expectedFacts.filter { it.provenance.file.substringAfterLast('/').startsWith(case + "_") })
+            val actual = runCatching { Matching.keys(candidate.extract(root, listOf(file))) }
+                .onFailure { failures[file.path] = it.toString() }
+                .getOrDefault(emptySet())
+            recall[file.path] = Matching.compare(expected, actual).score { true }.recall
+        }
+        return RobustnessReport(candidate.name, recall, failures)
+    }
+
+    /** Runs accuracy, robustness and performance and writes everything to [output]. */
     fun runAndWrite(candidate: Candidate, output: Path) {
         output.createDirectories()
         val (accuracy, produced) = accuracy(candidate)
         produced.forEach { (repositoryId, facts) -> output.resolve("facts-$repositoryId.json").writeText(FactJson.encode(facts)) }
         output.resolve("accuracy.json").writeText(json.encodeToString(AccuracyReport.serializer(), accuracy))
+        val robustness = robustness(candidate)
+        output.resolve("robustness.json").writeText(json.encodeToString(RobustnessReport.serializer(), robustness))
         val performance = performance(candidate)
         output.resolve("performance.json").writeText(json.encodeToString(PerformanceReport.serializer(), performance))
-        output.resolve("summary.md").writeText(summary(accuracy, performance))
-        System.err.println(summary(accuracy, performance))
+        val summary = summary(accuracy, performance) + robustnessSummary(robustness)
+        output.resolve("summary.md").writeText(summary)
+        System.err.println(summary)
+    }
+
+    private fun robustnessSummary(report: RobustnessReport) = buildString {
+        appendLine()
+        appendLine("## Robustness (recall on the original case)")
+        appendLine("Mean: ${"%.3f".format(report.meanRecall)}")
+        report.recallByFile.forEach { (file, recall) -> appendLine("- $file: ${"%.3f".format(recall)}") }
+        report.failures.forEach { (file, failure) -> appendLine("- failure in $file: $failure") }
     }
 
     private fun summary(accuracy: AccuracyReport, performance: PerformanceReport) = buildString {
