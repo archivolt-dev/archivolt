@@ -8,11 +8,12 @@ import kotlin.io.path.Path
 /** Java and Kotlin grammars loaded from the native libraries built by `buildNativeLibraries`. */
 class Grammars(val java: Language, val kotlin: Language) {
     companion object {
-        fun load(): Grammars {
+        /** [kotlinLibrary] selects the Kotlin grammar build: `tree-sitter-kotlin` (tag 0.3.8) or `tree-sitter-kotlin-main`. */
+        fun load(kotlinLibrary: String = "tree-sitter-kotlin"): Grammars {
             val native = Path(System.getProperty("archivolt.native"))
             fun language(library: String, symbol: String) =
                 Language.load(SymbolLookup.libraryLookup(native.resolve(System.mapLibraryName(library)), Arena.global()), symbol)
-            return Grammars(language("tree-sitter-java", "tree_sitter_java"), language("tree-sitter-kotlin", "tree_sitter_kotlin"))
+            return Grammars(language("tree-sitter-java", "tree_sitter_java"), language(kotlinLibrary, "tree_sitter_kotlin"))
         }
     }
 }

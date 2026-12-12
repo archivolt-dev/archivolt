@@ -1,0 +1,12 @@
+{
+    "candidate": "treesitter-main",
+    "recallByFile": {
+        "java/E03_no-imports.java": 1.0,
+        "java/E06_broken-statement.java": 1.0,
+        "java/E06_unclosed-method.java": 0.5,
+        "java/E08_no-imports.java": 1.0,
+        "kotlin/E11_unclosed-call.kt": 1.0,
+        "kotlin/E14_stray-token.kt": 1.0
+    },
+    "failures": {}
+}

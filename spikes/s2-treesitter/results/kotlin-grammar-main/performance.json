@@ -1,0 +1,58 @@
+{
+    "candidate": "treesitter-main",
+    "warmupRuns": 5,
+    "byScope": {
+        "all": {
+            "files": 54,
+            "millisecondsPerRun": [
+                32,
+                88,
+                44,
+                48,
+                47,
+                33,
+                33,
+                30,
+                36,
+                29
+            ],
+            "medianMilliseconds": 36,
+            "medianAllocatedMegabytes": 14.001594543457031
+        },
+        "java": {
+            "files": 30,
+            "millisecondsPerRun": [
+                20,
+                16,
+                16,
+                17,
+                17,
+                31,
+                16,
+                13,
+                13,
+                13
+            ],
+            "medianMilliseconds": 16,
+            "medianAllocatedMegabytes": 6.3171234130859375
+        },
+        "kotlin": {
+            "files": 24,
+            "millisecondsPerRun": [
+                17,
+                16,
+                18,
+                17,
+                17,
+                15,
+                14,
+                14,
+                16,
+                18
+            ],
+            "medianMilliseconds": 17,
+            "medianAllocatedMegabytes": 7.6568756103515625
+        }
+    },
+    "peakHeapMegabytes": 129
+}

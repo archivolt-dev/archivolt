@@ -11,8 +11,7 @@ import java.nio.file.Path
 import kotlin.io.path.readText
 
 /** Tree-sitter (jtreesitter + tree-sitter-java/kotlin grammars): syntax only, both languages with one mechanism. */
-class TreeSitterCandidate(private val grammars: Grammars) : Candidate {
-    override val name = "treesitter"
+class TreeSitterCandidate(private val grammars: Grammars, override val name: String = "treesitter") : Candidate {
 
     override fun extract(root: Path, files: List<SourceFile>): List<Fact> {
         val models = Parser(grammars.java).use { javaParser ->
@@ -27,7 +26,7 @@ class TreeSitterCandidate(private val grammars: Grammars) : Candidate {
             }
         }
         val repositoryId = files.firstOrNull()?.repositoryId ?: return emptyList()
-        return SpringRules(repositoryId, "treesitter", models).facts()
+        return SpringRules(repositoryId, name, models).facts()
     }
 }
 

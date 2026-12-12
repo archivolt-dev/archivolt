@@ -1,0 +1,99 @@
+{
+    "candidate": "treesitter-main",
+    "byRuleAndLanguage": {
+        "R1_ENDPOINTS/java": {
+            "truePositives": 26,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        },
+        "R1_ENDPOINTS/kotlin": {
+            "truePositives": 18,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        },
+        "R2_INJECTION/java": {
+            "truePositives": 36,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        },
+        "R2_INJECTION/kotlin": {
+            "truePositives": 23,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        },
+        "R3_ENTITY_TO_TABLE/java": {
+            "truePositives": 46,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        },
+        "R3_ENTITY_TO_TABLE/kotlin": {
+            "truePositives": 45,
+            "falsePositives": 0,
+            "falseNegatives": 0
+        }
+    },
+    "bySource": {
+        "spring-petclinic": {
+            "R1_ENDPOINTS": {
+                "truePositives": 17,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R2_INJECTION": {
+                "truePositives": 17,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R3_ENTITY_TO_TABLE": {
+                "truePositives": 32,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            }
+        },
+        "spring-petclinic-kotlin": {
+            "R1_ENDPOINTS": {
+                "truePositives": 18,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R2_INJECTION": {
+                "truePositives": 17,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R3_ENTITY_TO_TABLE": {
+                "truePositives": 34,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            }
+        },
+        "spike-edge-cases": {
+            "R1_ENDPOINTS": {
+                "truePositives": 9,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R2_INJECTION": {
+                "truePositives": 25,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            },
+            "R3_ENTITY_TO_TABLE": {
+                "truePositives": 25,
+                "falsePositives": 0,
+                "falseNegatives": 0
+            }
+        }
+    },
+    "meanF1": 1.0,
+    "falsePositives": {
+        "spring-petclinic": [],
+        "spring-petclinic-kotlin": [],
+        "spike-edge-cases": []
+    },
+    "falseNegatives": {
+        "spring-petclinic": [],
+        "spring-petclinic-kotlin": [],
+        "spike-edge-cases": []
+    }
+}

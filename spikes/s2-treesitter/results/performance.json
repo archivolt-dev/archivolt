@@ -5,53 +5,53 @@
         "all": {
             "files": 54,
             "millisecondsPerRun": [
-                81,
-                72,
+                68,
+                58,
                 57,
-                64,
+                50,
+                43,
+                39,
                 51,
-                48,
-                55,
-                38,
-                45,
+                50,
+                44,
                 43
             ],
-            "medianMilliseconds": 55,
-            "medianAllocatedMegabytes": 13.568580627441406
+            "medianMilliseconds": 50,
+            "medianAllocatedMegabytes": 14.4769287109375
         },
         "java": {
             "files": 30,
             "millisecondsPerRun": [
-                36,
-                40,
-                47,
-                41,
-                32,
-                29,
-                29,
-                29,
-                26,
-                25
+                22,
+                30,
+                23,
+                25,
+                24,
+                24,
+                27,
+                27,
+                22,
+                20
             ],
-            "medianMilliseconds": 32,
-            "medianAllocatedMegabytes": 6.8574676513671875
+            "medianMilliseconds": 24,
+            "medianAllocatedMegabytes": 6.352630615234375
         },
         "kotlin": {
             "files": 24,
             "millisecondsPerRun": [
-                20,
-                15,
-                17,
+                25,
                 19,
-                19,
-                19,
-                19,
-                17,
-                18,
-                18
+                21,
+                32,
+                47,
+                23,
+                25,
+                24,
+                24,
+                41
             ],
-            "medianMilliseconds": 19,
-            "medianAllocatedMegabytes": 7.493904113769531
+            "medianMilliseconds": 25,
+            "medianAllocatedMegabytes": 7.644386291503906
         }
     },
     "peakHeapMegabytes": 62

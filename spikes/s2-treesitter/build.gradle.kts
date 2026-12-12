@@ -19,6 +19,8 @@ val grammarSources = mapOf(
     "tree-sitter" to Triple("https://github.com/tree-sitter/tree-sitter.git", "v0.27.2", listOf("lib/src/lib.c")),
     "tree-sitter-java" to Triple("https://github.com/tree-sitter/tree-sitter-java.git", "v0.23.5", listOf("src/parser.c")),
     "tree-sitter-kotlin" to Triple("https://github.com/fwcd/tree-sitter-kotlin.git", "0.3.8", listOf("src/parser.c", "src/scanner.c")),
+    // the 0.3.8 tag is 166 commits behind main (2026-10-31), which adds explicit backing fields; measured as a variant
+    "tree-sitter-kotlin-main" to Triple("https://github.com/fwcd/tree-sitter-kotlin.git", "d6af96d2e23ef0a8ff5ab512864378cf08fba311", listOf("src/parser.c", "src/scanner.c")),
 )
 val cacheDirectory = rootProject.layout.projectDirectory.dir(".cache/treesitter")
 val nativeDirectory = layout.buildDirectory.dir("native")
@@ -40,7 +42,12 @@ val buildNativeLibraries by tasks.registering {
         grammarSources.forEach { (name, source) ->
             val (url, tag, files) = source
             val checkout = File(cache, "$name-$tag")
-            if (!checkout.exists()) run(cache.apply { mkdirs() }, "git", "clone", "-q", "--depth", "1", "-b", tag, url, checkout.name)
+            if (!checkout.exists()) {
+                checkout.mkdirs()
+                run(checkout, "git", "init", "-q")
+                run(checkout, "git", "fetch", "-q", "--depth", "1", url, tag)
+                run(checkout, "git", "checkout", "-q", "FETCH_HEAD")
+            }
             val includes = listOf("lib/include", "lib/src", "src").map { "-I" + File(checkout, it).path }
             run(checkout, "zig", "cc", "-shared", "-O2", "-o", File(out, libraryName(name)).path, *includes.toTypedArray(), *files.toTypedArray())
         }
