@@ -1,0 +1,19 @@
+{
+    "candidate": "kotlinpsi",
+    "files": 54,
+    "warmupRuns": 5,
+    "millisecondsPerRun": [
+        63,
+        58,
+        57,
+        52,
+        61,
+        55,
+        60,
+        67,
+        49,
+        46
+    ],
+    "medianMilliseconds": 58,
+    "peakHeapMegabytes": 31
+}
