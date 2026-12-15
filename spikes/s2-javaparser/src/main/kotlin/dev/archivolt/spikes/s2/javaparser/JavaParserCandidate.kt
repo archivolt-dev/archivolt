@@ -33,6 +33,7 @@ import dev.archivolt.spikes.s2.FileModel
 import dev.archivolt.spikes.s2.MethodModel
 import dev.archivolt.spikes.s2.ParameterModel
 import dev.archivolt.spikes.s2.SpringRules
+import dev.archivolt.spikes.s2.SyntaxCheck
 import dev.archivolt.spikes.s2.TypeKind
 import dev.archivolt.spikes.s2.TypeModel
 import dev.archivolt.spikes.s2.TypeUse
@@ -45,7 +46,7 @@ import kotlin.jvm.optionals.getOrNull
  * JavaParser 3.28 with JavaSymbolSolver: Java only. Without project jars the solver sees the JDK (reflection) and the
  * project's own sources, which is the "no build" scenario of S2. Kotlin files produce nothing.
  */
-class JavaParserCandidate(private val resolveSymbols: Boolean) : Candidate {
+class JavaParserCandidate(private val resolveSymbols: Boolean) : Candidate, SyntaxCheck {
     override val name = if (resolveSymbols) "javaparser" else "javaparser-parse-only"
 
     /** Type uses seen and resolved to a qualified name by the solver in the last [extract] call. */
@@ -75,6 +76,14 @@ class JavaParserCandidate(private val resolveSymbols: Boolean) : Candidate {
         }
         resolutionStatistics = seen to resolved
         return SpringRules(javaFiles.first().repositoryId, name, models).facts()
+    }
+
+    override fun syntaxErrors(root: Path, files: List<SourceFile>): Map<String, String> {
+        val configuration = ParserConfiguration().setLanguageLevel(LanguageLevel.JAVA_25)
+        return files.filter { it.language == Language.JAVA }.mapNotNull { file ->
+            val result = JavaParser(configuration).parse(root.resolve(file.path).readText())
+            if (result.isSuccessful) null else file.path to result.problems.first().verboseMessage.lines().first().take(160)
+        }.toMap()
     }
 
     /** Source roots implied by package declarations (`src/main/java/org/x/A.java` with `package org.x` → `src/main/java`). */

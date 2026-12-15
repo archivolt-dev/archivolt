@@ -102,8 +102,21 @@ internal class JavaTreeReader(private val path: String) {
 
     private fun values(node: Node): List<String> = when (node.type) {
         "element_value_array_initializer" -> node.namedChildren.flatMap(::values)
-        "string_literal" -> listOf(node.namedChildren.joinToString("") { it.content })
+        "string_literal" -> listOf(node.namedChildren.joinToString("") { if (it.type == "escape_sequence") unescape(it.content) else it.content })
         else -> listOf(node.content)
+    }
+
+    /** The character an escape sequence such as `\"` stands for; the grammar keeps the backslash in the node text. */
+    private fun unescape(sequence: String): String = when (sequence) {
+        "\\n" -> "\n"
+        "\\t" -> "\t"
+        "\\r" -> "\r"
+        "\\b" -> "\b"
+        else -> if (sequence.startsWith("\\u")) {
+            sequence.drop(2).trimStart('u').toIntOrNull(16)?.toChar()?.toString() ?: sequence
+        } else {
+            sequence.drop(1)
+        }
     }
 
     private fun typeUse(node: Node): TypeUse = when (node.type) {
